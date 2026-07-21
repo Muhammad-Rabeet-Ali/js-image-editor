@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Editor</title>
+    <link href="style.css" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.jpg" type="image/x-icon">
+</head>
+<body>
+    <main>
+        <section class="left">
+            <section class="up">
+                <label for="file-input" class="hover-over native-upload-btn">
+                    Choose Image
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </label>
+                <button class="hover-over" id="reset-img">Reset</button>
+                <button class="hover-over" id="dowland-img">Download Image</button>
+            </section>
+            <section class="down">
+                <div id="image-shower">
+                    <div id="placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.9918 21C2.44405 21 2 20.5551 2 20.0066V3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918ZM20 15V5H4V19L14 9L20 15ZM20 17.8284L14 11.8284L6.82843 19H20V17.8284ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z"></path>
+                        </svg>
+                        <p>No image chosen.</p>
+                    </div>
+                    <canvas id="image-canvas"></canvas>
+                </div>
+            </section>
+        </section>
+        <section class="right">
+            <h2>Filters</h2>
+            <div class="filters"></div>
+            <h2>Presets</h2>
+            <div class="presets"></div>
+        </section>
+    </main>
+
+   
+    <div id="confirm-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <h3>Unsaved Changes</h3>
+            <p>You have an image loaded. Do you want to save your changes or discard them?</p>
+            <div class="modal-actions">
+                <button id="modal-save" class="modal-btn modal-btn-save">Save Changes</button>
+                <button id="modal-discard" class="modal-btn modal-btn-discard">Discard Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
